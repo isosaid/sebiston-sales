@@ -16,16 +16,28 @@ header{background:var(--brand);color:#fff;padding:30px 20px 26px}
 header .in,main,.bar .in{max-width:1000px;margin:0 auto}
 header h1{margin:0 0 6px;font-size:clamp(24px,3.4vw,34px);line-height:1.2}
 header p{margin:0;opacity:.9}
-.bar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
-.bar .in{display:flex;align-items:center;gap:10px;padding:8px 20px}
-.links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1}
-.links a{white-space:nowrap;text-decoration:none;color:var(--ink);font-size:14.5px;padding:6px 10px;border-radius:8px}
-.links a:hover{background:var(--bg)}
-.lang{display:flex;flex:none;border:1px solid var(--brand);border-radius:10px;overflow:hidden}
-.lang button{border:0;background:#fff;color:var(--brand);font:inherit;font-size:14px;font-weight:700;padding:7px 14px;cursor:pointer;min-height:36px}
-html[data-lang=ru] .lang [data-l=ru],html[data-lang=tj] .lang [data-l=tj]{background:var(--brand);color:#fff}
+.top{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.96);backdrop-filter:saturate(1.4) blur(8px);-webkit-backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line)}
+.row1{display:flex;align-items:center;gap:12px;padding:10px 20px 6px;max-width:1000px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink);font-weight:700;font-size:15px;min-width:0;flex:1}
+.brand i{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--brand);color:#fff;font-style:normal;font-size:15px}
+.brand span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lang{display:flex;flex:none;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px}
+.lang button{border:0;background:transparent;color:var(--mut);font:inherit;font-size:13.5px;font-weight:700;padding:6px 14px;border-radius:999px;cursor:pointer;min-height:32px;transition:background .15s,color .15s}
+.lang button:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+html[data-lang=ru] .lang [data-l=ru],html[data-lang=tj] .lang [data-l=tj]{background:var(--brand);color:#fff;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.row2{position:relative;max-width:1000px;margin:0 auto}
+.links{display:flex;flex-wrap:nowrap;gap:0;padding:2px 14px 8px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity}
+.links::-webkit-scrollbar{display:none}
+.links a{flex:none;scroll-snap-align:start;white-space:nowrap;text-decoration:none;color:var(--mut);font-size:14px;font-weight:500;padding:6px 9px;border-radius:8px;transition:background .15s,color .15s}
+.links a:hover{background:var(--bg);color:var(--ink)}
+.links a.on{background:var(--brand-l);color:var(--brand);font-weight:600}
+@media (max-width:480px){.row1{padding:9px 14px 5px;gap:8px}.brand{font-size:13.5px;gap:7px}.brand i{width:26px;height:26px;font-size:14px}.lang button{padding:5px 11px;font-size:13px}}
+.row2::before,.row2::after{content:"";position:absolute;top:0;bottom:8px;width:36px;pointer-events:none;opacity:0;transition:opacity .2s}
+.row2::before{left:0;background:linear-gradient(270deg,rgba(255,255,255,0),#fff)}
+.row2::after{right:0;background:linear-gradient(90deg,rgba(255,255,255,0),#fff)}
+.row2.l::before,.row2.r::after{opacity:1}
 main{padding:26px 20px 60px}
-section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px 28px;margin-bottom:20px;scroll-margin-top:64px}
+section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px 28px;margin-bottom:20px;scroll-margin-top:110px}
 .part{margin:34px 0 12px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--brand);font-weight:700}
 h2{margin:0 0 10px;font-size:23px}
 h3{margin:18px 0 6px;font-size:17px}
@@ -44,29 +56,31 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:13.5px;background:var(--
 #zoom{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:50;cursor:zoom-out;padding:20px}
 #zoom img{max-width:100%;max-height:100%;border-radius:8px}
 footer{color:var(--mut);font-size:13px;text-align:center}
-@media (max-width:700px){section{padding:18px 16px}.links a{font-size:13.5px;padding:6px 8px}}
-@media print{.bar,#zoom{display:none!important}header{background:none;color:var(--ink);border-bottom:3px solid var(--brand)}section{break-inside:avoid;border:0}}
+@media (max-width:700px){section{padding:18px 16px}}
+@media print{.top,#zoom{display:none!important}header{background:none;color:var(--ink);border-bottom:3px solid var(--brand)}section{break-inside:avoid;border:0}}
 </style>
 </head>
 <body>
-<header><div class="in">
-  <h1><span class="ru">Отдел продаж Sebiston: рабочие инструменты</span><span class="tj">Шуъбаи фурӯши Sebiston: абзорҳои корӣ</span></h1>
-  <p class="ru">Как работать в Битрикс24 компании и в приложении отдела продаж. Скриншоты сделаны на примерных данных.</p>
-  <p class="tj">Чӣ тавр дар Битрикс24-и ширкат ва дар барномаи шуъбаи фурӯш кор кардан. Расмҳо бо маълумоти намунавӣ гирифта шудаанд.</p>
-</div></header>
-
-<div class="bar"><div class="in">
-  <nav class="links">
+<div class="top">
+  <div class="row1">
+    <a class="brand" href="#"><i>S</i><span class="ru">Отдел продаж Sebiston</span><span class="tj">Шуъбаи фурӯши Sebiston</span></a>
+    <div class="lang" role="group" aria-label="Язык / Забон">
+    <button type="button" data-l="ru">Рус</button><button type="button" data-l="tj">Тоҷ</button>
+  </div>
+  </div>
+  <div class="row2"><nav class="links">
     <a href="#bitrix">Битрикс24</a>
     <a href="#login"><span class="ru">Вход</span><span class="tj">Воридшавӣ</span></a>
     <a href="#call">Звонки</a><a href="#office">Офис</a><a href="#sales">Продажи</a><a href="#rday">Лиды по дням</a><a href="#time">Хронометраж</a><a href="#stats">Статистика</a><a href="#visits">Визиты</a>
     <a href="#kiosk"><span class="ru">Киоск</span><span class="tj">Киоск</span></a>
     <a href="#faq"><span class="ru">Проблемы</span><span class="tj">Мушкилот</span></a>
-  </nav>
-  <div class="lang" role="group" aria-label="Язык / Забон">
-    <button type="button" data-l="ru">Рус</button><button type="button" data-l="tj">Тоҷ</button>
-  </div>
-</div></div>
+  </nav></div>
+</div>
+<header><div class="in">
+  <h1><span class="ru">Отдел продаж Sebiston: рабочие инструменты</span><span class="tj">Шуъбаи фурӯши Sebiston: абзорҳои корӣ</span></h1>
+  <p class="ru">Как работать в Битрикс24 компании и в приложении отдела продаж. Скриншоты сделаны на примерных данных.</p>
+  <p class="tj">Чӣ тавр дар Битрикс24-и ширкат ва дар барномаи шуъбаи фурӯш кор кардан. Расмҳо бо маълумоти намунавӣ гирифта шудаанд.</p>
+</div></header>
 
 <main>
 
@@ -292,6 +306,16 @@ footer{color:var(--mut);font-size:13px;text-align:center}
   const setLang=l=>{const h=document.documentElement;h.dataset.lang=l;h.lang=l==="tj"?"tg":"ru";document.title=T[l];try{localStorage.setItem("sb_guide_lang",l);}catch(e){}};
   setLang(document.documentElement.dataset.lang||"ru");
   document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.l)));
+  const L=[...document.querySelectorAll(".links a")];
+  const R=document.querySelector(".row2"),N=document.querySelector(".links"),S=[...document.querySelectorAll("main section[id]")];
+  const edges=()=>{R.classList.toggle("l",N.scrollLeft>4);R.classList.toggle("r",N.scrollLeft+N.clientWidth<N.scrollWidth-4);};
+  let cur="";
+  const spy=()=>{const y=document.querySelector(".top").offsetHeight+40;let id="";for(const x of S){if(x.getBoundingClientRect().top<=y)id=x.id;}
+    if(id===cur)return;cur=id;L.forEach(a=>{const on=a.getAttribute("href")==="#"+id;a.classList.toggle("on",on);
+      if(on&&N.scrollWidth>N.clientWidth){N.scrollTo({left:a.offsetLeft-N.clientWidth/2+a.offsetWidth/2,behavior:"smooth"});}});};
+  N.addEventListener("scroll",edges,{passive:true});addEventListener("resize",edges);addEventListener("scroll",spy,{passive:true});
+  document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>requestAnimationFrame(edges)));
+  edges();spy();
   const z=document.getElementById("zoom"),zi=z.querySelector("img");
   document.addEventListener("click",e=>{const i=e.target.closest("figure img");if(i){zi.src=i.src;z.style.display="flex";}else if(e.target.closest("#zoom")){z.style.display="none";}});
 }
